@@ -14,9 +14,9 @@ export const TRANSLATIONS = {
     retail: "Retail",
     reset: "RESET",
     exportCSV: "EXPORT CSV",
-    heroNav: "01 HOME",
-    strategyNav: "02 EXCELLENCE",
-    indexesNav: "03 INDEXES",
+    heroNav: "HOME",
+    strategyNav: "EXCELLENCE",
+    indexesNav: "INDEXES",
 
     // Section 01 Home (Exact requested text & branding)
     deptName: "DUBAI LAND DEPARTMENT",
@@ -92,9 +92,9 @@ export const TRANSLATIONS = {
     retail: "محلات تجارية",
     reset: "إعادة ضبط",
     exportCSV: "تصدير CSV",
-    heroNav: "01 الرئيسية",
-    strategyNav: "02 التميز",
-    indexesNav: "03 المؤشرات",
+    heroNav: "الرئيسية",
+    strategyNav: "التميز",
+    indexesNav: "المؤشرات",
 
     // Section 01 Home
     deptName: "دائرة الأراضي والأملاك",
