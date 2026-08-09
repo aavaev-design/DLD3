@@ -86,7 +86,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
         setTimeout(() => {
           setExpandedPillars([]);
           setExpandedCriteria([]);
-        }, 4200)
+        }, 5500)
       );
 
       // Phase 2: Open Pillar 2 (Distinctive Value - 65%)
@@ -94,7 +94,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
         setTimeout(() => {
           setExpandedPillars([1]);
           setExpandedCriteria(["3", "4", "5", "6"]);
-        }, 5100)
+        }, 7500)
       );
 
       // Collapse Pillar 2 before opening Pillar 3
@@ -102,7 +102,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
         setTimeout(() => {
           setExpandedPillars([]);
           setExpandedCriteria([]);
-        }, 8800)
+        }, 12500)
       );
 
       // Phase 3: Open Pillar 3 (Development Enablers - 10%)
@@ -110,7 +110,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
         setTimeout(() => {
           setExpandedPillars([2]);
           setExpandedCriteria(["9"]);
-        }, 9700)
+        }, 14500)
       );
 
       // Collapse Pillar 3 before loop restarts
@@ -118,17 +118,17 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
         setTimeout(() => {
           setExpandedPillars([]);
           setExpandedCriteria([]);
-        }, 13400)
+        }, 19500)
       );
     };
 
     // Initial cycle trigger
     startAnimationCycle();
 
-    // Repeat cycle infinitely every 14.3 seconds
+    // Repeat cycle infinitely every 21.5 seconds
     const cycleInterval = setInterval(() => {
       startAnimationCycle();
-    }, 14300);
+    }, 21500);
 
     return () => {
       activeTimers.forEach((t) => clearTimeout(t));
@@ -437,7 +437,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.85, ease: [0.33, 1, 0.68, 1] }}
+                      transition={{ duration: 1.8, ease: [0.25, 1, 0.5, 1] }}
                       className="overflow-hidden border-t border-[#2D312F]/10"
                     >
                       <div className="p-4 sm:p-5 bg-white/60 space-y-3">
@@ -480,7 +480,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
                                     {hasSub && (
                                       <motion.div
                                         animate={{ rotate: isCritExpanded ? 180 : 0 }}
-                                        transition={{ duration: 0.55 }}
+                                        transition={{ duration: 0.9 }}
                                         className="text-[#2D312F]/50"
                                       >
                                         <ChevronDown className="w-3.5 h-3.5" />
@@ -497,7 +497,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.65, ease: [0.33, 1, 0.68, 1] }}
+                                        transition={{ duration: 1.4, ease: [0.25, 1, 0.5, 1] }}
                                         className="overflow-hidden border-t border-[#2D312F]/10 bg-[#B8E0BE]/15 px-3 py-2 space-y-1.5"
                                       >
                                         {criterion.subCriteria!.map((sub) => (
