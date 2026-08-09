@@ -8,10 +8,6 @@ import {
   TrendingUp,
   ChevronRight,
   ChevronDown,
-  Building2,
-  Maximize2,
-  Minimize2,
-  Sparkles,
 } from "lucide-react";
 import { Language, TRANSLATIONS } from "@/data/translations";
 
@@ -280,32 +276,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
           <span className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-[#287A43]" />
           <span className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-[#5B9D62]" />
 
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.3em] uppercase font-bold text-[#287A43]">
-              <Building2 className="w-4 h-4 text-[#287A43]" />
-              <span>{t.strategyOffice}</span>
-            </div>
 
-            {/* Expand / Collapse All Toggle */}
-            <div className="flex items-center gap-1">
-              <button
-                onClick={expandAll}
-                className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono font-semibold bg-[#287A43]/10 text-[#287A43] hover:bg-[#287A43]/20 rounded transition cursor-pointer border border-[#287A43]/20"
-                title={isAr ? "توسيع الكل" : "Expand All"}
-              >
-                <Maximize2 className="w-3 h-3" />
-                <span className="hidden sm:inline">{isAr ? "توسيع الكل" : "Expand All"}</span>
-              </button>
-              <button
-                onClick={collapseAll}
-                className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono font-semibold bg-[#2D312F]/10 text-[#2D312F]/70 hover:bg-[#2D312F]/20 rounded transition cursor-pointer border border-[#2D312F]/15"
-                title={isAr ? "طّي الكل" : "Collapse All"}
-              >
-                <Minimize2 className="w-3 h-3" />
-                <span className="hidden sm:inline">{isAr ? "طّي الكل" : "Collapse All"}</span>
-              </button>
-            </div>
-          </div>
 
           <div className="w-full flex flex-col gap-3">
             <div>
