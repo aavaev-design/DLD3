@@ -249,9 +249,10 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
 
   return (
     <section
-      className={`relative w-full h-full min-h-screen flex flex-col justify-between pt-20 pb-12 px-4 sm:px-8 md:px-12 lg:px-16 bg-transparent text-[#2D312F] overflow-y-auto selection:bg-[#B8E0BE] selection:text-[#287A43] pointer-events-none ${
+      className={`relative w-full h-full min-h-screen flex flex-col justify-between items-start pt-20 pb-12 px-4 sm:px-8 md:px-12 lg:px-16 bg-transparent text-[#2D312F] overflow-y-auto selection:bg-[#B8E0BE] selection:text-[#287A43] pointer-events-none ${
         isAr ? "font-arabic" : ""
       }`}
+      style={{ alignItems: "flex-start" }}
     >
       {/* Spline 3D Background */}
       <div className="absolute inset-0 w-full h-full pointer-events-auto z-0 overflow-hidden">
@@ -265,8 +266,11 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/50 pointer-events-none" />
       </div>
 
-      {/* Header Banner & Cards Stack Container - Responsive Width */}
-      <div className="w-full lg:w-[48%] xl:w-[45%] max-w-2xl pt-4 pointer-events-auto relative z-10">
+      {/* Header Banner & Cards Stack Container - Pinned to Left Side in both LTR and RTL */}
+      <div
+        className="w-full lg:w-[48%] xl:w-[45%] max-w-2xl pt-4 pointer-events-auto relative z-10"
+        style={{ marginLeft: 0, marginRight: "auto" }}
+      >
         {/* Header Panel */}
         <div className="glass-panel p-5 sm:p-6 border border-[#287A43]/20 bg-white/90 backdrop-blur-md relative mb-5 shadow-lg">
           <span className="absolute top-2 left-2 w-2 h-2 border-t border-l border-[#287A43]" />
