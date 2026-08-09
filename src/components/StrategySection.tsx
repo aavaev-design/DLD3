@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
@@ -54,11 +54,67 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
   const t = TRANSLATIONS[lang];
   const isAr = lang === "ar";
 
-  // State to track expanded pillars (IDs) - collapsed by default
+  // State to track expanded pillars (IDs) - starts empty for staggered opening animation
   const [expandedPillars, setExpandedPillars] = useState<number[]>([]);
 
-  // State to track expanded criteria (Criterion Codes e.g. "1", "3", "9") - collapsed by default
+  // State to track expanded criteria (Criterion Codes e.g. "1", "3", "9")
   const [expandedCriteria, setExpandedCriteria] = useState<string[]>([]);
+
+  // Sequential Staggered Opening Animation for Section 2 Lists
+  useEffect(() => {
+    const timers: NodeJS.Timeout[] = [];
+
+    // Step 1: Open Pillar 1 (The Vision)
+    timers.push(
+      setTimeout(() => {
+        setExpandedPillars((prev) => Array.from(new Set([...prev, 0])));
+      }, 400)
+    );
+
+    // Step 2: Open Criteria inside Pillar 1
+    timers.push(
+      setTimeout(() => {
+        setExpandedCriteria((prev) => Array.from(new Set([...prev, "1", "2"])));
+      }, 950)
+    );
+
+    // Step 3: Open Pillar 2 (Distinctive Value)
+    timers.push(
+      setTimeout(() => {
+        setExpandedPillars((prev) => Array.from(new Set([...prev, 0, 1])));
+      }, 1550)
+    );
+
+    // Step 4: Open Criteria inside Pillar 2
+    timers.push(
+      setTimeout(() => {
+        setExpandedCriteria(
+          (prev) => Array.from(new Set([...prev, "1", "2", "3", "4", "5", "6"]))
+        );
+      }, 2150)
+    );
+
+    // Step 5: Open Pillar 3 (Development Enablers)
+    timers.push(
+      setTimeout(() => {
+        setExpandedPillars((prev) => Array.from(new Set([...prev, 0, 1, 2])));
+      }, 2750)
+    );
+
+    // Step 6: Open Criteria inside Pillar 3
+    timers.push(
+      setTimeout(() => {
+        setExpandedCriteria(
+          (prev) =>
+            Array.from(new Set([...prev, "1", "2", "3", "4", "5", "6", "9"]))
+        );
+      }, 3350)
+    );
+
+    return () => {
+      timers.forEach((t) => clearTimeout(t));
+    };
+  }, []);
 
   const togglePillar = (id: number) => {
     setExpandedPillars((prev) =>
