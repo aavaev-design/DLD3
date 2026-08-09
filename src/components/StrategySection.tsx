@@ -60,56 +60,84 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
   // State to track expanded criteria (Criterion Codes e.g. "1", "3", "9")
   const [expandedCriteria, setExpandedCriteria] = useState<string[]>([]);
 
-  // Sequential Staggered Opening & Collapsing Animation (One Pillar at a Time, Slower & Longer Duration)
+  // Flag to track if evaluator has manually clicked a pillar to pause auto-cycling
+  const [isManualInteraction, setIsManualInteraction] = useState<boolean>(false);
+
+  // Sequential Infinite Cycling Animation (Pillar 1 -> Collapse -> Pillar 2 -> Collapse -> Pillar 3 -> Collapse -> Loop back to Pillar 1)
   useEffect(() => {
-    const timers: NodeJS.Timeout[] = [];
+    if (isManualInteraction) return;
 
-    // Phase 1: Open Pillar 1 (The Vision - 25%)
-    timers.push(
-      setTimeout(() => {
-        setExpandedPillars([0]);
-        setExpandedCriteria(["1", "2"]);
-      }, 500)
-    );
+    let activeTimers: NodeJS.Timeout[] = [];
 
-    // Collapse Pillar 1 before opening Pillar 2
-    timers.push(
-      setTimeout(() => {
-        setExpandedPillars([]);
-        setExpandedCriteria([]);
-      }, 4200)
-    );
+    const startAnimationCycle = () => {
+      activeTimers.forEach((t) => clearTimeout(t));
+      activeTimers = [];
 
-    // Phase 2: Open Pillar 2 (Distinctive Value - 65%)
-    timers.push(
-      setTimeout(() => {
-        setExpandedPillars([1]);
-        setExpandedCriteria(["3", "4", "5", "6"]);
-      }, 5100)
-    );
+      // Phase 1: Open Pillar 1 (The Vision - 25%)
+      activeTimers.push(
+        setTimeout(() => {
+          setExpandedPillars([0]);
+          setExpandedCriteria(["1", "2"]);
+        }, 500)
+      );
 
-    // Collapse Pillar 2 before opening Pillar 3
-    timers.push(
-      setTimeout(() => {
-        setExpandedPillars([]);
-        setExpandedCriteria([]);
-      }, 8800)
-    );
+      // Collapse Pillar 1 before opening Pillar 2
+      activeTimers.push(
+        setTimeout(() => {
+          setExpandedPillars([]);
+          setExpandedCriteria([]);
+        }, 4200)
+      );
 
-    // Phase 3: Open Pillar 3 (Development Enablers - 10%)
-    timers.push(
-      setTimeout(() => {
-        setExpandedPillars([2]);
-        setExpandedCriteria(["9"]);
-      }, 9700)
-    );
+      // Phase 2: Open Pillar 2 (Distinctive Value - 65%)
+      activeTimers.push(
+        setTimeout(() => {
+          setExpandedPillars([1]);
+          setExpandedCriteria(["3", "4", "5", "6"]);
+        }, 5100)
+      );
+
+      // Collapse Pillar 2 before opening Pillar 3
+      activeTimers.push(
+        setTimeout(() => {
+          setExpandedPillars([]);
+          setExpandedCriteria([]);
+        }, 8800)
+      );
+
+      // Phase 3: Open Pillar 3 (Development Enablers - 10%)
+      activeTimers.push(
+        setTimeout(() => {
+          setExpandedPillars([2]);
+          setExpandedCriteria(["9"]);
+        }, 9700)
+      );
+
+      // Collapse Pillar 3 before loop restarts
+      activeTimers.push(
+        setTimeout(() => {
+          setExpandedPillars([]);
+          setExpandedCriteria([]);
+        }, 13400)
+      );
+    };
+
+    // Initial cycle trigger
+    startAnimationCycle();
+
+    // Repeat cycle infinitely every 14.3 seconds
+    const cycleInterval = setInterval(() => {
+      startAnimationCycle();
+    }, 14300);
 
     return () => {
-      timers.forEach((t) => clearTimeout(t));
+      activeTimers.forEach((t) => clearTimeout(t));
+      clearInterval(cycleInterval);
     };
-  }, []);
+  }, [isManualInteraction]);
 
   const togglePillar = (id: number) => {
+    setIsManualInteraction(true);
     setExpandedPillars((prev) =>
       prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]
     );
