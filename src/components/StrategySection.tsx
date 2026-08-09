@@ -54,13 +54,11 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
   const t = TRANSLATIONS[lang];
   const isAr = lang === "ar";
 
-  // State to track expanded pillars (IDs)
-  const [expandedPillars, setExpandedPillars] = useState<number[]>([1, 0, 2]);
+  // State to track expanded pillars (IDs) - collapsed by default
+  const [expandedPillars, setExpandedPillars] = useState<number[]>([]);
 
-  // State to track expanded criteria (Criterion Codes e.g. "1", "3", "9")
-  const [expandedCriteria, setExpandedCriteria] = useState<string[]>([
-    "1", "2", "3", "4", "5", "6", "9"
-  ]);
+  // State to track expanded criteria (Criterion Codes e.g. "1", "3", "9") - collapsed by default
+  const [expandedCriteria, setExpandedCriteria] = useState<string[]>([]);
 
   const togglePillar = (id: number) => {
     setExpandedPillars((prev) =>
