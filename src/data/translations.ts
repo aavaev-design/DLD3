@@ -14,20 +14,20 @@ export const TRANSLATIONS = {
     retail: "Retail",
     reset: "RESET",
     exportCSV: "EXPORT CSV",
-    heroNav: "01 HERO",
-    strategyNav: "02 STRATEGY",
+    heroNav: "01 HOME",
+    strategyNav: "02 EXCELLENCE",
     indexesNav: "03 INDEXES",
 
-    // Section 01 Hero (Exact requested text & branding)
+    // Section 01 Home (Exact requested text & branding)
     deptName: "DUBAI LAND DEPARTMENT",
     cycle2026: "DGEP ASSESSMENT CYCLE 2026",
     proceedCta: "START",
 
-    // Section 02 Strategy (DGEP Assessment Cycle 2026 Framework)
-    strategyOffice: "DUBAI LAND DEPARTMENT • STRATEGY OFFICE",
+    // Section 02 Excellence (DGEP Assessment Cycle 2026 Framework)
+    strategyOffice: "DUBAI LAND DEPARTMENT • EXCELLENCE OFFICE",
     strategicFramework: "DGEP ASSESSMENT CYCLE 2026",
     strategyTitle: "GOVERNMENT EXCELLENCE CRITERIA",
-    strategyDesc: "Interactive breakdown of the Dubai Government Excellence Program (DGEP) 2026 assessment framework criteria, percentages, and strategic capabilities.",
+    strategyDesc: "Interactive breakdown of the Dubai Government Excellence Program (DGEP) 2026 assessment framework pillars, criteria, sub-criteria, and percentages.",
     proceedAnalytics: "PROCEED TO DUBAI INDEXES",
     dgepCycleFooter: "GOVERNMENT EXCELLENCE CYCLE 2026",
 
@@ -93,19 +93,19 @@ export const TRANSLATIONS = {
     reset: "إعادة ضبط",
     exportCSV: "تصدير CSV",
     heroNav: "01 الرئيسية",
-    strategyNav: "02 الاستراتيجية",
+    strategyNav: "02 التميز",
     indexesNav: "03 المؤشرات",
 
-    // Section 01 Hero
+    // Section 01 Home
     deptName: "دائرة الأراضي والأملاك",
     cycle2026: "دورة تقييم برنامج دبي للتميز الحكومي 2026",
     proceedCta: "START",
 
-    // Section 02 Strategy
-    strategyOffice: "دائرة الأراضي والأملاك • مكتب الاستراتيجية",
+    // Section 02 Excellence
+    strategyOffice: "دائرة الأراضي والأملاك • مكتب التميز",
     strategicFramework: "دورة تقييم برنامج دبي للتميز الحكومي 2026",
     strategyTitle: "معايير منظومة التميز الحكومي",
-    strategyDesc: "تفكيك تفاعلي لمعايير منظومة دبي للتميز الحكومي 2026 والنسب المئوية والممكنات الاستراتيجية.",
+    strategyDesc: "تفكيك تفاعلي لمعايير ودراسات وممكنات برنامج دبي للتميز الحكومي 2026 والنسب المئوية.",
     proceedAnalytics: "الانتقال إلى مؤشرات دبي",
     dgepCycleFooter: "دورة التميز الحكومي 2026",
 
