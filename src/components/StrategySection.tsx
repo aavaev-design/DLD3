@@ -60,55 +60,48 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
   // State to track expanded criteria (Criterion Codes e.g. "1", "3", "9")
   const [expandedCriteria, setExpandedCriteria] = useState<string[]>([]);
 
-  // Sequential Staggered Opening Animation for Section 2 Lists
+  // Sequential Staggered Opening & Collapsing Animation (One Pillar at a Time, Slower & Longer Duration)
   useEffect(() => {
     const timers: NodeJS.Timeout[] = [];
 
-    // Step 1: Open Pillar 1 (The Vision)
+    // Phase 1: Open Pillar 1 (The Vision - 25%)
     timers.push(
       setTimeout(() => {
-        setExpandedPillars((prev) => Array.from(new Set([...prev, 0])));
-      }, 400)
+        setExpandedPillars([0]);
+        setExpandedCriteria(["1", "2"]);
+      }, 500)
     );
 
-    // Step 2: Open Criteria inside Pillar 1
+    // Collapse Pillar 1 before opening Pillar 2
     timers.push(
       setTimeout(() => {
-        setExpandedCriteria((prev) => Array.from(new Set([...prev, "1", "2"])));
-      }, 950)
+        setExpandedPillars([]);
+        setExpandedCriteria([]);
+      }, 4200)
     );
 
-    // Step 3: Open Pillar 2 (Distinctive Value)
+    // Phase 2: Open Pillar 2 (Distinctive Value - 65%)
     timers.push(
       setTimeout(() => {
-        setExpandedPillars((prev) => Array.from(new Set([...prev, 0, 1])));
-      }, 1550)
+        setExpandedPillars([1]);
+        setExpandedCriteria(["3", "4", "5", "6"]);
+      }, 5100)
     );
 
-    // Step 4: Open Criteria inside Pillar 2
+    // Collapse Pillar 2 before opening Pillar 3
     timers.push(
       setTimeout(() => {
-        setExpandedCriteria(
-          (prev) => Array.from(new Set([...prev, "1", "2", "3", "4", "5", "6"]))
-        );
-      }, 2150)
+        setExpandedPillars([]);
+        setExpandedCriteria([]);
+      }, 8800)
     );
 
-    // Step 5: Open Pillar 3 (Development Enablers)
+    // Phase 3: Open Pillar 3 (Development Enablers - 10%)
     timers.push(
       setTimeout(() => {
-        setExpandedPillars((prev) => Array.from(new Set([...prev, 0, 1, 2])));
-      }, 2750)
-    );
-
-    // Step 6: Open Criteria inside Pillar 3
-    timers.push(
-      setTimeout(() => {
-        setExpandedCriteria(
-          (prev) =>
-            Array.from(new Set([...prev, "1", "2", "3", "4", "5", "6", "9"]))
-        );
-      }, 3350)
+        setExpandedPillars([2]);
+        setExpandedCriteria(["9"]);
+      }, 9700)
     );
 
     return () => {
@@ -416,7 +409,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+                      transition={{ duration: 0.85, ease: [0.33, 1, 0.68, 1] }}
                       className="overflow-hidden border-t border-[#2D312F]/10"
                     >
                       <div className="p-4 sm:p-5 bg-white/60 space-y-3">
@@ -459,7 +452,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
                                     {hasSub && (
                                       <motion.div
                                         animate={{ rotate: isCritExpanded ? 180 : 0 }}
-                                        transition={{ duration: 0.2 }}
+                                        transition={{ duration: 0.55 }}
                                         className="text-[#2D312F]/50"
                                       >
                                         <ChevronDown className="w-3.5 h-3.5" />
@@ -476,7 +469,7 @@ export const StrategySection: React.FC<StrategySectionProps> = ({
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.25 }}
+                                        transition={{ duration: 0.65, ease: [0.33, 1, 0.68, 1] }}
                                         className="overflow-hidden border-t border-[#2D312F]/10 bg-[#B8E0BE]/15 px-3 py-2 space-y-1.5"
                                       >
                                         {criterion.subCriteria!.map((sub) => (
